@@ -31,30 +31,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.cheers.ui.theme.AppTheme
+import com.example.cheers.navigation.AppNav
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
-
-data class Cocktail(
-    val id: Int,
-    val name: String,
-    val category: String,
-    val emoji: String
-)
-
-val categories = listOf("Voćni", "Klasični", "Osvježavajući", "Bezalkoholni")
-
-val cocktails = listOf(
-    Cocktail(1, "Mojito", "Osvježavajući", "🌿"),
-    Cocktail(2, "Aperol Spritz", "Osvježavajući", "🍊"),
-    Cocktail(3, "Old Fashioned", "Klasični", "🥃"),
-    Cocktail(4, "Margarita", "Klasični", "🍋"),
-    Cocktail(5, "Piña Colada", "Voćni", "🍍"),
-    Cocktail(6, "Strawberry Daiquiri", "Voćni", "🍓"),
-    Cocktail(7, "Virgin Mojito", "Bezalkoholni", "🍃"),
-    Cocktail(8, "Shirley Temple", "Bezalkoholni", "🍒")
-)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,90 +43,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             AppTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    CatalogScreen()
+                    AppNav()
                 }
             }
-        }
-    }
-}
-
-//katalog
-
-@Composable
-fun CatalogScreen() {
-    var query by remember { mutableStateOf("") }
-    var selected by remember { mutableStateOf("Sve") }
-
-    val visible = cocktails.filter { cocktail ->
-        (selected == "Sve" || cocktail.category == selected) &&
-                cocktail.name.contains(query.trim(), ignoreCase = true)
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 24.dp)
-    ) {
-        Text(text = "Cheers", style = MaterialTheme.typography.headlineMedium)
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            placeholder = { Text("Pretraži koktele") },
-            trailingIcon = {
-                if (query.isNotEmpty()) {
-                    TextButton(onClick = { query = "" }) {
-                        Text("Očisti")
-                    }
-                }
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(listOf("Sve") + categories) { category ->
-                FilterChip(
-                    selected = selected == category,
-                    onClick = { selected = category },
-                    label = { Text(category) },
-                    shape = RoundedCornerShape(12.dp)
-                )
-            }
-        }
-
-        LazyColumn(
-            contentPadding = PaddingValues(top = 20.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            items(visible, key = { it.id }) { cocktail ->
-                CocktailCard(cocktail)
-            }
-        }
-    }
-}
-
-@Composable
-fun CocktailCard(cocktail: Cocktail) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Text(text = cocktail.name, style = MaterialTheme.typography.titleLarge)
-            Text(
-                text = cocktail.category,
-                color = MaterialTheme.colorScheme.primary
-            )
         }
     }
 }
