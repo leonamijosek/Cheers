@@ -1,11 +1,12 @@
 package com.example.cheers.data
 
+import androidx.compose.runtime.mutableStateListOf
 import com.example.cheers.model.Cocktail
 import com.example.cheers.model.Ingredient
 
 val categories = listOf("Voćni", "Klasični", "Osvježavajući", "Bezalkoholni")
 
-val cocktails = listOf(
+val cocktails = mutableStateListOf(
     Cocktail(
         1, "Mojito", "Osvježavajući",
         listOf(

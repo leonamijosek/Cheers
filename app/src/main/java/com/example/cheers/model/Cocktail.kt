@@ -7,5 +7,6 @@ data class Cocktail(
     val name: String,
     val category: String,
     val ingredients: List<Ingredient>,
-    val instructions: String
+    val instructions: String,
+    val isCustom: Boolean = false
 )
